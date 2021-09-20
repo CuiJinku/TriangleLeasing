@@ -1,0 +1,29 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Admin:</strong>
+  <%= @administer.admin_id %>
+</p>
+
+<p>
+  <strong>Name:</strong>
+  <%= @administer.name %>
+</p>
+
+<p>
+  <strong>Password:</strong>
+  <%= @administer.password %>
+</p>
+
+<p>
+  <strong>Email:</strong>
+  <%= @administer.email %>
+</p>
+
+<p>
+  <strong>Phone number:</strong>
+  <%= @administer.phone_number %>
+</p>
+
+<%= link_to 'Edit', edit_administer_path(@administer) %> |
+<%= link_to 'Back', administers_path %>

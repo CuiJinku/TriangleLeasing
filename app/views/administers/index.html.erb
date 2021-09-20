@@ -1,0 +1,35 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Administers</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Admin</th>
+      <th>Name</th>
+      <th>Password</th>
+      <th>Email</th>
+      <th>Phone number</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @administers.each do |administer| %>
+      <tr>
+        <td><%= administer.admin_id %></td>
+        <td><%= administer.name %></td>
+        <td><%= administer.password %></td>
+        <td><%= administer.email %></td>
+        <td><%= administer.phone_number %></td>
+        <td><%= link_to 'Show', administer %></td>
+        <td><%= link_to 'Edit', edit_administer_path(administer) %></td>
+        <td><%= link_to 'Destroy', administer, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Administer', new_administer_path %>
