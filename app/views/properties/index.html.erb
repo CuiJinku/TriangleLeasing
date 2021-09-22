@@ -1,0 +1,47 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Properties</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Address</th>
+      <th>Size</th>
+      <th>Pets</th>
+      <th>Inunit laundry</th>
+      <th>Parking</th>
+      <th>Terms available</th>
+      <th>Earliest start date</th>
+      <th>Application fee</th>
+      <th>Monthly fee</th>
+      <th>Property occupied</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @properties.each do |property| %>
+      <tr>
+        <td><%= property.name %></td>
+        <td><%= property.address %></td>
+        <td><%= property.size %></td>
+        <td><%= property.pets %></td>
+        <td><%= property.inunit_laundry %></td>
+        <td><%= property.parking %></td>
+        <td><%= property.terms_available %></td>
+        <td><%= property.earliest_start_date %></td>
+        <td><%= property.application_fee %></td>
+        <td><%= property.monthly_fee %></td>
+        <td><%= property.property_occupied %></td>
+        <td><%= link_to 'Show', property %></td>
+        <td><%= link_to 'Edit', edit_property_path(property) %></td>
+        <td><%= link_to 'Destroy', property, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Property', new_property_path %>

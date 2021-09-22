@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  applicant: MyString
+  datename: 2021-09-20 00:51:54
+  property: MyString
+  result: MyString
+
+two:
+  applicant: MyString
+  datename: 2021-09-20 00:51:54
+  property: MyString
+  result: MyString

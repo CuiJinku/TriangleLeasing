@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  address: MyString
+  size: MyString
+  pets: false
+  inunit_laundry: false
+  parking: false
+  terms_available: 1
+  earliest_start_date: 2021-09-20
+  application_fee: 1.5
+  monthly_fee: 1.5
+  property_occupied: MyString
+
+two:
+  name: MyString
+  address: MyString
+  size: MyString
+  pets: false
+  inunit_laundry: false
+  parking: false
+  terms_available: 1
+  earliest_start_date: 2021-09-20
+  application_fee: 1.5
+  monthly_fee: 1.5
+  property_occupied: MyString

@@ -1,0 +1,2 @@
+class Leasingagent < ApplicationRecord
+end
