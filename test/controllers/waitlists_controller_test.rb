@@ -17,7 +17,7 @@ class WaitlistsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create waitlist" do
     assert_difference('Waitlist.count') do
-      post waitlists_url, params: { waitlist: { applicant: @waitlist.applicant, datename: @waitlist.datename, property: @waitlist.property, result: @waitlist.result } }
+      post waitlists_url, params: { waitlist: { applicant: @waitlist.applicant, datename: @waitlist.datename, result: @waitlist.result } }
     end
 
     assert_redirected_to waitlist_url(Waitlist.last)
@@ -34,7 +34,7 @@ class WaitlistsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update waitlist" do
-    patch waitlist_url(@waitlist), params: { waitlist: { applicant: @waitlist.applicant, datename: @waitlist.datename, property: @waitlist.property, result: @waitlist.result } }
+    patch waitlist_url(@waitlist), params: { waitlist: { applicant: @waitlist.applicant, datename: @waitlist.datename, result: @waitlist.result } }
     assert_redirected_to waitlist_url(@waitlist)
   end
 

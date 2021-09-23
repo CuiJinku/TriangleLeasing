@@ -16,7 +16,6 @@ class WaitlistsTest < ApplicationSystemTestCase
 
     fill_in "Applicant", with: @waitlist.applicant
     fill_in "Datename", with: @waitlist.datename
-    fill_in "Property", with: @waitlist.property
     fill_in "Result", with: @waitlist.result
     click_on "Create Waitlist"
 
@@ -30,7 +29,6 @@ class WaitlistsTest < ApplicationSystemTestCase
 
     fill_in "Applicant", with: @waitlist.applicant
     fill_in "Datename", with: @waitlist.datename
-    fill_in "Property", with: @waitlist.property
     fill_in "Result", with: @waitlist.result
     click_on "Update Waitlist"
 

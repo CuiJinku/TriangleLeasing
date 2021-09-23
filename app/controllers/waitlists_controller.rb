@@ -64,6 +64,6 @@ class WaitlistsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def waitlist_params
-      params.require(:waitlist).permit(:applicant, :datename, :property, :result)
+      params.require(:waitlist).permit(:applicant, :datename, :result)
     end
 end
