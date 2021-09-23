@@ -16,7 +16,6 @@ class ApplicationsTest < ApplicationSystemTestCase
 
     fill_in "Applicant", with: @application.applicant
     fill_in "Datename", with: @application.datename
-    fill_in "Property", with: @application.property
     fill_in "Result", with: @application.result
     click_on "Create Application"
 
@@ -30,7 +29,6 @@ class ApplicationsTest < ApplicationSystemTestCase
 
     fill_in "Applicant", with: @application.applicant
     fill_in "Datename", with: @application.datename
-    fill_in "Property", with: @application.property
     fill_in "Result", with: @application.result
     click_on "Update Application"
 
