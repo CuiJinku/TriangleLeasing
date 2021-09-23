@@ -1,0 +1,11 @@
+<p id=”notice”><%= notice %></p>
+<h1>Triangle Leasing System</h1>
+<p>We hope you find your dream home here</p>
+<% if current_applicant %>
+  Logged in as <%= current_applicant.name %>.
+
+  <%= link_to "Logout", logout_path %>
+<% else %>
+  <%= link_to "Signup", signup_path %> or
+  <%= link_to "Login", login_path %>
+<% end %>
