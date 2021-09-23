@@ -8,4 +8,6 @@ class Leasingagent < ApplicationRecord
   validates :email, :presence => true
   validates :phone_number, :presence => true
 
+  attribute :lever, :integer, default: 2
+
 end

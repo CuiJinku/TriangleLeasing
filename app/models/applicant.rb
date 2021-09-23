@@ -4,4 +4,7 @@ class Applicant < ApplicationRecord
   validates :password, :presence => true
   validates :email, :presence => true
   validates :phone_number, :presence => true
+
+  attr_accessor :lever
+  attribute :lever, :integer, default: 1
 end
