@@ -64,6 +64,6 @@ class ApplicationsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def application_params
-      params.require(:application).permit(:applicant, :datename, :property, :result)
+      params.require(:application).permit(:applicant, :datename, :result)
     end
 end
