@@ -4,13 +4,17 @@ class SessionsController < ApplicationController
   end
 
   def create
-    tmp = Applicant.find_by(email:params[:email_address])
-    puts("tmp:", tmp)
-    if (tmp)
+    applicant = Applicant.find_by(email:params[:email_address])
+
+    if (applicant)
       session[:lever] = 1
+      session[:applicant_id] = applicant.id
     else
       session[:lever] = 2
+      session[:applicant_id] = nil
     end
+
+
     # user = User.find_by_email_address(params[:email_address])
     # if user && user.authenticate(params[:password])
     #   session[:user_id] = user.id

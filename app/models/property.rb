@@ -1,6 +1,7 @@
 class Property < ApplicationRecord
 
   has_one :waitlist
+  has_many :applications
 
   validates :name, :presence => true
   validates :address, :presence => true
@@ -9,7 +10,7 @@ class Property < ApplicationRecord
   validates :earliest_start_date, :presence => true
   validates :application_fee, :presence => true
   validates :monthly_fee, :presence => true
-  validates :property_occupied, :presence => true
+ 
   # validates :pets, :presence => true
   # validates :inunit_laundry, :presence => true
   # validates :parking, :presence => true

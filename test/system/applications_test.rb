@@ -14,8 +14,6 @@ class ApplicationsTest < ApplicationSystemTestCase
     visit applications_url
     click_on "New Application"
 
-    fill_in "Applicant", with: @application.applicant
-    fill_in "Datename", with: @application.datename
     fill_in "Result", with: @application.result
     click_on "Create Application"
 
@@ -27,8 +25,6 @@ class ApplicationsTest < ApplicationSystemTestCase
     visit applications_url
     click_on "Edit", match: :first
 
-    fill_in "Applicant", with: @application.applicant
-    fill_in "Datename", with: @application.datename
     fill_in "Result", with: @application.result
     click_on "Update Application"
 

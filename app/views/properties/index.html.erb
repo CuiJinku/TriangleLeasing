@@ -23,7 +23,6 @@
   <tbody>
     <% @properties.each do |property| %>
       <tr>
-
           <td><%= property.name %></td>
           <td><%= property.address %></td>
           <td><%= property.size %></td>
@@ -41,6 +40,7 @@
           <td><%= link_to 'Destroy', property, method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <% else %>
           <td><%= link_to "Apply", new_application_path %></td>
+          <td><%= link_to "Waitlist", new_waitlist_path %></td>
         <% end %>
       </tr>
   </tbody>

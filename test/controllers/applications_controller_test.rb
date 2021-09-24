@@ -17,7 +17,7 @@ class ApplicationsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create application" do
     assert_difference('Application.count') do
-      post applications_url, params: { application: { applicant: @application.applicant, datename: @application.datename, result: @application.result } }
+      post applications_url, params: { application: { result: @application.result } }
     end
 
     assert_redirected_to application_url(Application.last)
@@ -34,7 +34,7 @@ class ApplicationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update application" do
-    patch application_url(@application), params: { application: { applicant: @application.applicant, datename: @application.datename, result: @application.result } }
+    patch application_url(@application), params: { application: { result: @application.result } }
     assert_redirected_to application_url(@application)
   end
 

@@ -1,10 +1,10 @@
 Rails.application.routes.draw do
+  resources :applications
   resources :leasingagents
   resources :applicants
   resources :administers
   resources :properties
   resources :waitlists
-  resources :applications
   resources :sessions, only: [:new, :create, :destroy]
 
   root 'home#index'

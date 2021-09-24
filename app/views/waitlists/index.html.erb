@@ -18,9 +18,18 @@
         <td><%= waitlist.applicant %></td>
         <td><%= waitlist.datename %></td>
         <td><%= waitlist.result %></td>
+        <% if current_lever == 3%>
         <td><%= link_to 'Show', waitlist %></td>
         <td><%= link_to 'Edit', edit_waitlist_path(waitlist) %></td>
         <td><%= link_to 'Destroy', waitlist, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% elsif current_lever == 2%>
+          <td><%= link_to 'Show', waitlist %></td>
+          <td><%= link_to 'Edit', edit_waitlist_path(waitlist) %></td>
+        <% else%>
+          <td><%= link_to 'Show', waitlist %></td>
+        <% end %>
+
+
       </tr>
     <% end %>
   </tbody>

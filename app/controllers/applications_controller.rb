@@ -21,6 +21,10 @@ class ApplicationsController < ApplicationController
 
   # POST /applications or /applications.json
   def create
+    # if current_lever == 1
+    #  @application.result ="Processing"
+    # else
+    # end
     @application = Application.new(application_params)
 
     respond_to do |format|
@@ -33,7 +37,6 @@ class ApplicationsController < ApplicationController
       end
     end
   end
-
   # PATCH/PUT /applications/1 or /applications/1.json
   def update
     respond_to do |format|
@@ -64,6 +67,6 @@ class ApplicationsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def application_params
-      params.require(:application).permit(:applicant, :datename, :result)
+      params.require(:application).permit(:result)
     end
 end

@@ -11,20 +11,15 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= form.label :applicant %>
-    <%= form.text_field :applicant %>
-  </div>
-
-  <div class="field">
-    <%= form.label :datename %>
-    <%= form.datetime_select :datename %>
-  </div>
-
+  Applied as <%= current_applicant.name %>
+  <% if current_lever == 1 %>
+    <% @application.result="Processing"%>
+  <% else %>
   <div class="field">
     <%= form.label :result %>
     <%= form.text_field :result %>
   </div>
+  <% end %>
 
   <div class="actions">
     <%= form.submit %>

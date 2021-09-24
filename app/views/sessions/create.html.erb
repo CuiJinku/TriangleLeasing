@@ -3,16 +3,19 @@
 <% if current_lever == 1 %>
   I am an applicant
   <%= link_to "View all properties", properties_path %><br>
+  <%= link_to "View all applications", applications_path %><br>
+  <%= link_to 'View the waitlist', waitlists_path %><br>
+<!--  <%#= link_to 'Move out', property_path(current_applicant.id) %><br>  ##应该有跟property.id对应的current_applicant.id-->
 <% else %>
   Leasing agent
   <%= link_to "View all properties", properties_path %><br>
 <!--  <%#= link_to "Add a property", new_property_path %><br>-->
 <!--  <%#= link_to "Remove a property", destroy_property_path %><br>-->
-  <%= link_to 'Check a tenant in/out to/from a property', properties_path %><br>
-  <%= link_to 'Check a tenant in/out to/from a property', applications_path %><br>
-  <%= link_to 'Check a tenant in/out to/from a property', applicants_path %><br>
+  <%= link_to 'Check a tenant in/out to/from a property(update property)', properties_path %><br>
+  <%= link_to 'Check a tenant in/out to/from a property(update application)', applications_path %><br>
+  <%= link_to 'Check a tenant in/out to/from a property(update applicant)', applicants_path %><br>
+  <%= link_to "View all applications", applications_path %><br>
 
-  <%= link_to 'Reject an application', applications_path %><br>
   <%= link_to 'View the waitlist', waitlists_path %><br>
 <!--  <%#= link_to 'Remove a applicant from the waitlist', destroy_waitlists_path %><br>-->
 <!--  <%#= link_to 'Remove a applicant from the waitlist', update_waitlists_path %><br>-->
