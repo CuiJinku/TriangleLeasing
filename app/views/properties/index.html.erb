@@ -23,25 +23,32 @@
   <tbody>
     <% @properties.each do |property| %>
       <tr>
-        <td><%= property.name %></td>
-        <td><%= property.address %></td>
-        <td><%= property.size %></td>
-        <td><%= property.pets %></td>
-        <td><%= property.inunit_laundry %></td>
-        <td><%= property.parking %></td>
-        <td><%= property.terms_available %></td>
-        <td><%= property.earliest_start_date %></td>
-        <td><%= property.application_fee %></td>
-        <td><%= property.monthly_fee %></td>
-        <td><%= property.property_occupied %></td>
-        <td><%= link_to 'Show', property %></td>
-        <td><%= link_to 'Edit', edit_property_path(property) %></td>
-        <td><%= link_to 'Destroy', property, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+
+          <td><%= property.name %></td>
+          <td><%= property.address %></td>
+          <td><%= property.size %></td>
+          <td><%= property.pets %></td>
+          <td><%= property.inunit_laundry %></td>
+          <td><%= property.parking %></td>
+          <td><%= property.terms_available %></td>
+          <td><%= property.earliest_start_date %></td>
+          <td><%= property.application_fee %></td>
+          <td><%= property.monthly_fee %></td>
+          <td><%= property.property_occupied %></td>
+          <td><%= link_to 'Show', property %></td>
+        <% if current_lever != 1 %>
+          <td><%= link_to 'Edit', edit_property_path(property) %></td>
+          <td><%= link_to 'Destroy', property, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% else %>
+          <td><%= link_to "Apply", new_application_path %></td>
+        <% end %>
       </tr>
-    <% end %>
   </tbody>
+  <% end %>
 </table>
 
 <br>
-
+<% if current_lever != 1 %>
 <%= link_to 'New Property', new_property_path %>
+<% else %>
+<% end %>

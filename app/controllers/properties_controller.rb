@@ -22,6 +22,13 @@ class PropertiesController < ApplicationController
   # POST /properties or /properties.json
   def create
     @property = Property.new(property_params)
+    # tmp = Applicant.find_by(email:params[:email_address])
+    # puts("tmp:", tmp)
+    # if (tmp)
+    #   session[:lever] = 1
+    # else
+    #   session[:lever] = 2
+    # end
 
     respond_to do |format|
       if @property.save
