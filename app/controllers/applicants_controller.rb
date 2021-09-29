@@ -22,7 +22,9 @@ class ApplicantsController < ApplicationController
   # POST /applicants or /applicants.json
   def create
     @applicant = Applicant.new(applicant_params)
-
+    puts "applicant_creat begin ==============="
+    puts applicant_params
+    puts "applicant_creat end ==============="
     respond_to do |format|
       if @applicant.save
         format.html { redirect_to @applicant, notice: "Applicant was successfully created." }
@@ -65,5 +67,6 @@ class ApplicantsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def applicant_params
       params.require(:applicant).permit(:applicant_id, :name, :password, :email, :phone_number, :property_applied, :property_occupied)
+
     end
 end

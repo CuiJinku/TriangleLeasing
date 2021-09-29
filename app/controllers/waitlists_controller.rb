@@ -13,6 +13,11 @@ class WaitlistsController < ApplicationController
   # GET /waitlists/new
   def new
     @waitlist = Waitlist.new
+    if @property.nil?
+      @property = Property.find(params[:property_id])
+    end
+    @applicant = current_applicant
+  end
   end
 
   # GET /waitlists/1/edit
@@ -21,8 +26,16 @@ class WaitlistsController < ApplicationController
 
   # POST /waitlists or /waitlists.json
   def create
+
+    puts("waitlist_creat begin ===============")
+    puts (waitlist_params)
+    puts("waitlist_creat end ===============")
     @waitlist = Waitlist.new(waitlist_params)
 
+    @property = Property.find(params[:waitlist][:property_id])
+
+
+    @application.applicant = current_applicant
     respond_to do |format|
       if @waitlist.save
         format.html { redirect_to @waitlist, notice: "Waitlist was successfully created." }
@@ -66,4 +79,4 @@ class WaitlistsController < ApplicationController
     def waitlist_params
       params.require(:waitlist).permit(:applicant, :datename, :result)
     end
-end
+

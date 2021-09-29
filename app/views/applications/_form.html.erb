@@ -13,11 +13,23 @@
 
   Applied as <%= current_applicant.name %>
   <% if current_lever == 1 %>
-    <% @application.result="Processing"%>
+    <%# @application(result)= 1 %>
+    <div class="field">
+      <%#= form.label :result %>
+      <%= form.hidden_field :result, value:"Processing" %>
+    </div>
+    <div class="field">
+      <%= form.hidden_field :property_id, value: @property.id %>
+    </div>
+<!--    <div class="field">-->
+      <%#= form.hidden_field :applicant_id, value: @applicant.id %>
+<!--    </div>-->
   <% else %>
   <div class="field">
     <%= form.label :result %>
-    <%= form.text_field :result %>
+    <%= form.text_field :result, value:"Processing" %>
+    <%= form.collection_select :provider_id, @providers, :id, :name, include_blank: true %>
+    <%= form.select :result, "Processing","Approved","Rejected" %>
   </div>
   <% end %>
 

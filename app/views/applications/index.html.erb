@@ -6,12 +6,15 @@
   <thead>
     <tr>
       <th>Result</th>
-      <th colspan="3"></th>
+      <th>Applicant_id</th>
+      <th>Property_id</th>
+<!--      <th colspan="3"></th>-->
     </tr>
   </thead>
 
   <tbody>
     <% @applications.each do |application| %>
+
       <tr>
         <td><%= application.result %></td>
         <td><%= application.applicant_id %></td>
@@ -30,5 +33,8 @@
 </table>
 
 <br>
+<% @applications.each do |application| %>
+    <%= application.result %>
+<% end %>
 
-<%= link_to 'New Application', new_application_path %>
+

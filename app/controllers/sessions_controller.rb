@@ -5,12 +5,16 @@ class SessionsController < ApplicationController
 
   def create
     applicant = Applicant.find_by(email:params[:email_address])
-
+    agent = Leasingagent.find_by(email:params[:email_address])
     if (applicant)
       session[:lever] = 1
       session[:applicant_id] = applicant.id
-    else
+    elsif(agent)
       session[:lever] = 2
+      session[:agent_id] = agent.id
+    else
+      session[:lever] = 3
+      session[:agent_id] = nil
       session[:applicant_id] = nil
     end
 
