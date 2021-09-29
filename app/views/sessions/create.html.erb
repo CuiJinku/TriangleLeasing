@@ -6,8 +6,8 @@
   <%= link_to "View all applications", applications_path %><br>
   <%= link_to 'View the waitlist', waitlists_path %><br>
 <!--  <%#= link_to 'Move out', property_path(current_applicant.id) %><br>  ##应该有跟property.id对应的current_applicant.id-->
-<% else %>
-  Leasing agent
+<% elsif current_lever == 2 %>
+  I am a Leasing agent
   <%= link_to "View all properties", properties_path %><br>
 <!--  <%#= link_to "Add a property", new_property_path %><br>-->
 <!--  <%#= link_to "Remove a property", destroy_property_path %><br>-->
@@ -20,6 +20,15 @@
 <!--  <%#= link_to 'Remove a applicant from the waitlist', destroy_waitlists_path %><br>-->
 <!--  <%#= link_to 'Remove a applicant from the waitlist', update_waitlists_path %><br>-->
 
+<% elsif current_lever == 3 %>
+  I am an Administer
+  <%= link_to "Edit profile", administers_path %><br>
+  <%= link_to "View all applicants", applicants_path %><br>
+  <%= link_to "View all applications", applications_path %><br>
+  <%= link_to "View all leasing agents", leasingagents_path %><br>
+  <%= link_to "View all properties", properties_path %><br>
+  <%= link_to 'View the waitlist', waitlists_path %><br>
 
-  <%= link_to "Logout", logout_path %>
 <%end %>
+  <%= link_to "Logout", logout_path %>
+

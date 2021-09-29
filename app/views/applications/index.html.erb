@@ -8,6 +8,7 @@
       <th>Result</th>
       <th>Applicant_id</th>
       <th>Property_id</th>
+      <th>Datetime</th>
 <!--      <th colspan="3"></th>-->
     </tr>
   </thead>
@@ -19,6 +20,7 @@
         <td><%= application.result %></td>
         <td><%= application.applicant_id %></td>
         <td><%= application.property_id %></td>
+        <td><%= application.created_at.localtime %></td>
         <td><%= link_to 'Show', application %></td>
         <td><%= link_to 'Edit', edit_application_path(application) %></td>
         <% if current_lever == 1%>
