@@ -3,13 +3,10 @@ class ApplicationsController < ApplicationController
 
   # GET /applications or /applications.json
   def index
-    @applications = Application.all
-    puts ("=========++++++++++")
-    puts (@applications)
-    @applications.each do |application|
-      puts application.result
-      puts application.applicant_id
-      puts application.property_id
+    if current_lever == 1          # applicant
+      @applications = Application.where(:applicant_id => current_applicant.id)
+    else
+      @applications = Application.all
     end
   end
 
@@ -22,7 +19,6 @@ class ApplicationsController < ApplicationController
     @application = Application.new
     if @property.nil?
       @property = Property.find(params[:property_id])
-      puts ("============"+params[:property_id])
     end
     @applicant = current_applicant
   end
@@ -40,13 +36,8 @@ class ApplicationsController < ApplicationController
   # POST /applications or /applications.json
   def create
 
-    puts("application_creat begin ===============")
-    puts (application_params)
-    puts("application_creat end ===============")
     @application = Application.new(application_params)
-    puts (params[:property_id])
     @property = Property.find(params[:application][:property_id])
-    puts (params[:property_id])
     # We link the transaction to the user and their credit card
     @application.applicant = current_applicant
     # We update the original product quantity
@@ -66,15 +57,19 @@ class ApplicationsController < ApplicationController
   end
   # PATCH/PUT /applications/1 or /applications/1.json
   def update
-    puts("update_creat begin ===============")
-    puts (application_params)
-    puts("application_creat end ===============")
     @application = Application.find(params[:id])
-    puts (params[:property_id])
     @property = Property.find(@application.property_id)
-    puts (params[:property_id])
     # We link the transaction to the user and their credit card
     @application.applicant = current_applicant
+    @applicant = current_applicant
+
+
+    if application_params[:result] == "Approved"
+      @property.update(property_occupied: current_applicant.name)
+      @property.update(terms_available: @property.terms_available - 1)
+      @applicant.update(property_occupied: @property.name)
+    end
+
     respond_to do |format|
       if @application.update(application_params)
         format.html { redirect_to @application, notice: "Application was successfully updated." }
@@ -84,6 +79,8 @@ class ApplicationsController < ApplicationController
         format.json { render json: @application.errors, status: :unprocessable_entity }
       end
     end
+
+
   end
 
   # DELETE /applications/1 or /applications/1.json
@@ -99,7 +96,6 @@ class ApplicationsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_application
       @application = Application.find(params[:id])
-      puts params
     end
 
     # Only allow a list of trusted parameters through.

@@ -27,9 +27,10 @@
   <% else %>
   <div class="field">
     <%= form.label :result %>
-    <%= form.text_field :result, value:"Processing" %>
-    <%= form.collection_select :provider_id, @providers, :id, :name, include_blank: true %>
-    <%= form.select :result, "Processing","Approved","Rejected" %>
+    <%#= form.text_field :result, value:"Processing" %>
+    <%= form.select :result, options_for_select([["Processing"],["Approved"],["Rejected"]])%>
+    <!--    <%#= form.collection_select :provider_id, @providers, :id, :name, include_blank: true %>
+    <%#= form.select :result, "Processing","Approved","Rejected" %>-->
   </div>
   <% end %>
 

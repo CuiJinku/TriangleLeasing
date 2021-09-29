@@ -38,8 +38,13 @@ class ApplicantsController < ApplicationController
 
   # PATCH/PUT /applicants/1 or /applicants/1.json
   def update
+    @property = Property.find_by_name(applicant_params[:property_occupied])
+    @property.update(terms_available: @property.terms_available + 1)
+    @property.update(property_occupied: nil)
+
     respond_to do |format|
       if @applicant.update(applicant_params)
+        @applicant.update(property_occupied: nil)
         format.html { redirect_to @applicant, notice: "Applicant was successfully updated." }
         format.json { render :show, status: :ok, location: @applicant }
       else

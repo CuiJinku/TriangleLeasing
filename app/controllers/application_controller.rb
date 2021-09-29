@@ -11,6 +11,8 @@ class ApplicationController < ActionController::Base
       @current_applicant = nil
     end
   end
+
+
   def current_lever
     @current_lever = session[:lever]
   end
