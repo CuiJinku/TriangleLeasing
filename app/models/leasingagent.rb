@@ -1,6 +1,6 @@
 class Leasingagent < ApplicationRecord
 
-
+  has_secure_password
 
   validates :agent_id, :presence => true, :uniqueness => true
   validates :name, :presence => true

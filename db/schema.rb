@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_24_033258) do
+ActiveRecord::Schema.define(version: 2021_09_29_225452) do
 
   create_table "administers", force: :cascade do |t|
     t.string "admin_id"
@@ -20,6 +20,7 @@ ActiveRecord::Schema.define(version: 2021_09_24_033258) do
     t.string "phone_number"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "lever", default: 3
     t.index ["admin_id"], name: "index_administers_on_admin_id", unique: true
   end
 
@@ -77,7 +78,6 @@ ActiveRecord::Schema.define(version: 2021_09_24_033258) do
 
   create_table "waitlists", force: :cascade do |t|
     t.string "applicant"
-    t.datetime "datename"
     t.string "result"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false

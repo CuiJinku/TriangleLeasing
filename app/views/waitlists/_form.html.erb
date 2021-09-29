@@ -11,21 +11,28 @@
     </div>
   <% end %>
 
+  <% if current_lever == 1 %>
   <div class="field">
     <%= form.label :applicant %>
-    <%= form.text_field :applicant %>
+    <%#= form.text_field :applicant %>
+    <%= form.text_field :applicant, value: @applicant.name, :readonly=>true %>
   </div>
-
+    <div class="field">
+      <%= form.hidden_field :property_id, value: @property.id %>
+    </div>
   <div class="field">
-    <%= form.label :datename %>
-    <%= form.datetime_select :datename %>
+    <%= form.hidden_field :result, value:"Processing" %>
   </div>
-
-  <div class="field">
-    <%= form.label :result %>
-    <%= form.text_field :result, value:"Processing" %>
-  </div>
-
+  <% else %>
+    <div class="field">
+      <%= form.label :applicant %>
+      <%= form.text_field :applicant %>
+    </div>
+    <div class="field">
+      <%= form.label :result %>
+      <%= form.text_field :result %>
+    </div>
+    <% end%>
   <div class="actions">
     <%= form.submit %>
   </div>

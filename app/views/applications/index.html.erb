@@ -20,7 +20,7 @@
         <td><%= application.result %></td>
         <td><%= application.applicant_id %></td>
         <td><%= application.property_id %></td>
-        <td><%= application.created_at.localtime %></td>
+        <td><%= application.updated_at.localtime %></td>
         <td><%= link_to 'Show', application %></td>
         <td><%= link_to 'Edit', edit_application_path(application) %></td>
         <% if current_lever == 1%>

@@ -1,4 +1,6 @@
 class Applicant < ApplicationRecord
+  has_secure_password
+  
   validates :applicant_id, :presence => true, :uniqueness => true
   validates :name, :presence => true
   validates :password, :presence => true

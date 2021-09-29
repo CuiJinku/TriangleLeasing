@@ -1,2 +1,2 @@
-json.extract! waitlist, :id, :applicant, :datename, :result, :created_at, :updated_at
+json.extract! waitlist, :id, :applicant, :result, :created_at, :updated_at
 json.url waitlist_url(waitlist, format: :json)

@@ -15,7 +15,6 @@ class WaitlistsTest < ApplicationSystemTestCase
     click_on "New Waitlist"
 
     fill_in "Applicant", with: @waitlist.applicant
-    fill_in "Datename", with: @waitlist.datename
     fill_in "Result", with: @waitlist.result
     click_on "Create Waitlist"
 
@@ -28,7 +27,6 @@ class WaitlistsTest < ApplicationSystemTestCase
     click_on "Edit", match: :first
 
     fill_in "Applicant", with: @waitlist.applicant
-    fill_in "Datename", with: @waitlist.datename
     fill_in "Result", with: @waitlist.result
     click_on "Update Waitlist"
 

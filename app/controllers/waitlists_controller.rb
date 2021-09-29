@@ -1,5 +1,6 @@
 class WaitlistsController < ApplicationController
   before_action :set_waitlist, only: %i[ show edit update destroy ]
+  # skip_before_action :verify_authenticity_token
 
   # GET /waitlists or /waitlists.json
   def index
@@ -16,8 +17,9 @@ class WaitlistsController < ApplicationController
     if @property.nil?
       @property = Property.find(params[:property_id])
     end
+    puts ("=================")
+    puts (@propert)
     @applicant = current_applicant
-  end
   end
 
   # GET /waitlists/1/edit
@@ -26,16 +28,12 @@ class WaitlistsController < ApplicationController
 
   # POST /waitlists or /waitlists.json
   def create
-
-    puts("waitlist_creat begin ===============")
-    puts (waitlist_params)
-    puts("waitlist_creat end ===============")
     @waitlist = Waitlist.new(waitlist_params)
-
     @property = Property.find(params[:waitlist][:property_id])
+    puts ("==============+++++++++===")
+    puts (@property)
+    @waitlist.applicant = current_applicant
 
-
-    @application.applicant = current_applicant
     respond_to do |format|
       if @waitlist.save
         format.html { redirect_to @waitlist, notice: "Waitlist was successfully created." }
@@ -77,6 +75,6 @@ class WaitlistsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def waitlist_params
-      params.require(:waitlist).permit(:applicant, :datename, :result)
+      params.require(:waitlist).permit(:applicant, :result, :property_id)
     end
-
+end
