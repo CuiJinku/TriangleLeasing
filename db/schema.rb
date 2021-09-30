@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_29_225452) do
+ActiveRecord::Schema.define(version: 2021_09_29_234843) do
 
   create_table "administers", force: :cascade do |t|
     t.string "admin_id"
@@ -21,6 +21,7 @@ ActiveRecord::Schema.define(version: 2021_09_29_225452) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "lever", default: 3
+    t.string "password_digest"
     t.index ["admin_id"], name: "index_administers_on_admin_id", unique: true
   end
 
@@ -35,6 +36,7 @@ ActiveRecord::Schema.define(version: 2021_09_29_225452) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "lever"
+    t.string "password_digest"
     t.index ["applicant_id"], name: "index_applicants_on_applicant_id", unique: true
   end
 
@@ -57,6 +59,7 @@ ActiveRecord::Schema.define(version: 2021_09_29_225452) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "lever"
+    t.string "password_digest"
     t.index ["agent_id"], name: "index_leasingagents_on_agent_id", unique: true
   end
 

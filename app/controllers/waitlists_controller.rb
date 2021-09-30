@@ -29,10 +29,11 @@ class WaitlistsController < ApplicationController
   # POST /waitlists or /waitlists.json
   def create
     @waitlist = Waitlist.new(waitlist_params)
+
     @property = Property.find(params[:waitlist][:property_id])
     puts ("==============+++++++++===")
     puts (@property)
-    @waitlist.applicant = current_applicant
+    @waitlist.applicant = current_applicant.name
 
     respond_to do |format|
       if @waitlist.save

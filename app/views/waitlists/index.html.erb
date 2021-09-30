@@ -21,8 +21,11 @@
         <td><%= waitlist.result %></td>
         <td><%= waitlist.updated_at.localtime %></td>
         <td><%= link_to 'Show', waitlist %></td>
+        <% if current_lever == 1 %>
+        <% else %>
         <td><%= link_to 'Edit', edit_waitlist_path(waitlist) %></td>
         <td><%= link_to 'Destroy', waitlist, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <% end %>
       </tr>
     <% end %>
   </tbody>

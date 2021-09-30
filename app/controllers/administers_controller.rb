@@ -1,5 +1,6 @@
 class AdministersController < ApplicationController
   before_action :set_administer, only: %i[ show edit update destroy ]
+  skip_before_action :authorized, only: [:index]
 
   # GET /administers or /administers.json
   def index
