@@ -21,7 +21,7 @@ applicants = Applicant.create([
                                  property_applied: 'Crowne Oaks',  property_occupied: 'Alaris Village', lever: 1},
 
                                 {applicant_id: 'r0ss', name: 'Ross Geller', password: 'Ross@2021',
-                                 email: 'ross@outlook.com', phone_number:'(444) 444 - 444',
+                                 email: 'ross@outlook.com', phone_number:'(444) 444 - 4444',
                                  property_applied: 'Crowne Polo',  property_occupied: 'Crowne Polo', lever: 1},
 
                                 {applicant_id: 'chand1er', name: 'Chandler Bing', password: 'Chandler@2021',
@@ -33,3 +33,22 @@ applicants = Applicant.create([
                                  property_applied: 'Crowne Oaks',  property_occupied: 'Crowne Oaks', lever: 1},
                               ])
 
+leasingagents = Leasingagent.create([
+                                      {agent_id: 'Oval', name: 'Megan Pike', password: 'Oval@2021',
+                                       email: 'megan@oval.com', phone_number: '(777) 777 - 7777', lever: 2},
+
+                                      {agent_id: 'Polo', name: 'Michael David', password: 'Michael@2021',
+                                       email: 'michael@crownepolo.com', phone_number: '(888) 888 - 8888', lever: 2},
+
+                                      {agent_id: 'Park', name: 'Daniel David', password: 'Daniel@2021',
+                                       email: 'daniel@crownepark.com', phone_number: '(999) 999 - 9999', lever: 2},
+
+                                      {agent_id: 'Oaks', name: 'Peter Park', password: 'Peter@2021',
+                                       email: 'peter@crowneoaks.com', phone_number: '(000) 000 - 0000', lever: 2},
+
+                                      {agent_id: 'Alaris', name: 'Iris John', password: 'Iris@2021',
+                                       email: 'iris@alarisvillage.com', phone_number: '(000) 111 - 2222', lever: 2},
+
+                                      {agent_id: 'Centennial', name: 'Lucy Smith', password: 'Lucy@2021',
+                                       email: 'lucy@centennial.com', phone_number: '(333) 444 - 5555', lever: 2},
+                                    ])
