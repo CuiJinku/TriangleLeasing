@@ -5,3 +5,4 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
+Administer.create(admin_id: 'Admin', name: 'John', password: 'Csc@517#2021', email: 'admin@gmail.com', phone_number:'(333) 999 - 2222')
