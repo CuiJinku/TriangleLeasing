@@ -4,6 +4,11 @@ class WaitlistsController < ApplicationController
 
   # GET /waitlists or /waitlists.json
   def index
+    # if current_lever == 1          # applicant
+    #   @waitlists = Waitlist.where(:applicant => current_applicant.name)
+    # else
+    #   @waitlists = Waitlist.all
+    # end
     @waitlists = Waitlist.all
   end
 
@@ -24,6 +29,13 @@ class WaitlistsController < ApplicationController
 
   # GET /waitlists/1/edit
   def edit
+    if @property.nil?
+      @waitlist = Waitlist.find(params[:id])
+      @property = Property.find(@waitlist.property_id)
+      puts ("==============+++++++++===")
+      puts (@property.id)
+    end
+    # @applicant = current_applicant
   end
 
   # POST /waitlists or /waitlists.json
@@ -48,8 +60,23 @@ class WaitlistsController < ApplicationController
 
   # PATCH/PUT /waitlists/1 or /waitlists/1.json
   def update
+    @waitlist = Waitlist.find(params[:id])
+    @property = Property.find(@waitlist.property_id)
+    # We link the transaction to the user and their credit card
+    # @waitlist.applicant = current_applicant
+    # @applicant = @waitlist.applicant
+    if waitlist_params[:result] == "Approved"
+      puts ("==============+++++++++===")
+      puts (@property)
+      @property.update(property_occupied: current_applicant.name)
+    end
     respond_to do |format|
+      # if waitlist_params[:applicant] != @waitlist.applicant
+      #   @waitlist.update(result: "Rejected")
+      # # end
       if @waitlist.update(waitlist_params)
+
+
         format.html { redirect_to @waitlist, notice: "Waitlist was successfully updated." }
         format.json { render :show, status: :ok, location: @waitlist }
       else

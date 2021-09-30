@@ -37,9 +37,9 @@
           <td><%= link_to 'Show', property %></td>
         <% if current_lever == 2 %>
           <td><%= link_to 'Edit', edit_property_path(property) %></td>
-          <td><%= link_to_if property.property_occupied == nil, 'Remove', property, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <td><%= link_to_if property.property_occupied == "", 'Remove', property, method: :delete, data: { confirm: 'Are you sure?' } %></td>
         <% elsif current_lever == 1 %>
-          <td><%= link_to_if property.terms_available > 0 && property.property_occupied == nil, "Apply", new_application_path(:property_id => property.id) %></td>
+          <td><%= link_to_if (property.terms_available > 0 && property.property_occupied == ""), 'Apply', new_application_path(:property_id => property.id) %></td>
           <td><%= link_to "Waitlist", new_waitlist_path(:property_id => property.id) %></td>
         <% else %>
           <td><%= link_to 'Edit', edit_property_path(property) %></td>

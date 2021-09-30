@@ -1,27 +1,29 @@
-<h1>Sessions#create</h1>
-<p>Find me in app/views/sessions/create.html.erb</p>
+
 <% if current_lever == 1 %>
-  I am an applicant
+  <h1>I am an applicant</h1>
+
   <%= link_to "View all properties", properties_path %><br>
   <%= link_to "View all applications", applications_path %><br>
   <%= link_to 'View the waitlist', waitlists_path %><br>
+<!--  <%#= link_to 'Withdraw my waitlist', edit_waitlist_path(current_applicant)%><br>-->
 <!--  <%#= link_to 'Move out', property_path(current_applicant.id) %><br>  ##应该有跟property.id对应的current_applicant.id-->
 <% elsif current_lever == 2 %>
-  I am a Leasing agent
+  <h1>I am an Leasing agent</h1>
   <%= link_to "View all properties", properties_path %><br>
 <!--  <%#= link_to "Add a property", new_property_path %><br>-->
 <!--  <%#= link_to "Remove a property", destroy_property_path %><br>-->
 <!--  <%#= link_to 'Check a tenant in/out to/from a property(update property)', properties_path %><br>-->
   <%= link_to 'Check a tenant in to a property', applications_path %><br>
+  <%= link_to 'Check a tenant in from waitlist', waitlists_path %><br>
   <%= link_to 'Check a tenant out from a property', applicants_path %><br>
   <%= link_to "View all applications", applications_path %><br>
 
-  <%= link_to 'View the waitlist', waitlists_path %><br>
+<!--  <%#= link_to 'View the waitlist', waitlists_path %><br>-->
 <!--  <%#= link_to 'Remove a applicant from the waitlist', destroy_waitlists_path %><br>-->
 <!--  <%#= link_to 'Remove a applicant from the waitlist', update_waitlists_path %><br>-->
 
 <% elsif current_lever == 3 %>
-  I am an Administer
+  <h1>I am an Administer</h1>
   <%= link_to "Edit profile", administers_path %><br>
   <%= link_to "View all applicants", applicants_path %><br>
   <%= link_to "View all applications", applications_path %><br>

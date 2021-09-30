@@ -44,12 +44,16 @@
     </div>
   <%# end %>
 
-
+  <% if current_lever == 1 %>
   <div class="field">
     <%= form.label :property_occupied %>
     <%= form.text_field :property_occupied, :readonly=>true%>
   </div>
-
+  <% else %>
+    <%= form.label :property_occupied %>
+    <%= form.text_field :property_occupied %>
+    </div>
+    <%end%>
   <div class="actions">
     <%= form.submit%>
   </div>

@@ -18,7 +18,8 @@
     <%= form.text_field :applicant, value: @applicant.name, :readonly=>true %>
   </div>
     <div class="field">
-      <%= form.hidden_field :property_id, value: @property.id %>
+      <%= form.label :property_id %>
+      <%= form.text_field :property_id, value: @property.id, :readonly=>true %>
     </div>
   <div class="field">
     <%= form.hidden_field :result, value:"Processing" %>
@@ -30,7 +31,7 @@
     </div>
     <div class="field">
       <%= form.label :result %>
-      <%= form.text_field :result %>
+      <%= form.select :result, options_for_select([["Processing"],["Approved"],["Rejected"]])%>
     </div>
     <% end%>
   <div class="actions">
